@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU vs GPU Analyzer</title>
+    <meta name="description" content="A real-time performance analyzer comparing CPU and GPU metrics.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>Hardware Analyzer</h1>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </header>
+
+        <section class="code-editor-section">
+            <div class="editor-container cpu-editor">
+                <h3><i class="fa-solid fa-code"></i> CPU Code (C)</h3>
+                <textarea id="cpu-code-input" spellcheck="false" placeholder="Enter your C code here...
+#include <stdio.h>
+
+int main() {
+    // Your CPU code
+    return 0;
+}"></textarea>
+            </div>
+            
+            <div class="editor-actions">
+                <button id="run-btn" class="run-btn">
+                    <i class="fa-solid fa-play"></i> Run & Analyze
+                </button>
+                <div id="loading-spinner" class="spinner hidden"></div>
+            </div>
+
+            <div class="editor-container gpu-editor">
+                <h3><i class="fa-solid fa-microchip"></i> GPU Code (CUDA)</h3>
+                <textarea id="gpu-code-input" spellcheck="false" placeholder="Enter your CUDA code here...
+#include <stdio.h>
+
+__global__ void myKernel() {
+    // Your GPU kernel
+}
+
+int main() {
+    // Your Host code
+    return 0;
+}"></textarea>
+            </div>
+        </section>
+
+        <main class="dashboard">
+            <section class="hardware-panel cpu-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-server"></i> CPU (Central Processing Unit)</h2>
+                    <span class="status-indicator active">Online</span>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="metric-info">
+                            <h3>Execution Time (ms)</h3>
+                            <div class="value-display"><span id="cpu-usage">0</span> ms</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="cpu-usage-bar" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="metric-info">
+                            <h3>Temperature</h3>
+                            <div class="value-display"><span id="cpu-temp">62</span>°C</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar temp-bar" id="cpu-temp-bar" style="width: 62%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="metric-info">
+                            <h3>Clock Speed</h3>
+                            <div class="value-display"><span id="cpu-clock">3.8</span> GHz</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-memory"></i></div>
+                        <div class="metric-info">
+                            <h3>Power Draw</h3>
+                            <div class="value-display"><span id="cpu-power">65</span> W</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Usage History</h3>
+                    <div class="mock-chart cpu-chart">
+                        <!-- CSS visualization for mock chart -->
+                        <div class="bar" style="height: 30%"></div>
+                        <div class="bar" style="height: 45%"></div>
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 55%"></div>
+                        <div class="bar" style="height: 50%"></div>
+                        <div class="bar" style="height: 70%"></div>
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 45%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="vs-divider">
+                <span>VS</span>
+            </div>
+
+            <section class="hardware-panel gpu-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-display"></i> GPU (Graphics Processing Unit)</h2>
+                    <span class="status-indicator active">Online</span>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="metric-info">
+                            <h3>Execution Time (ms)</h3>
+                            <div class="value-display"><span id="gpu-usage">0</span> ms</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="gpu-usage-bar" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="metric-info">
+                            <h3>Temperature</h3>
+                            <div class="value-display"><span id="gpu-temp">75</span>°C</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar temp-bar" id="gpu-temp-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="metric-info">
+                            <h3>Core Clock</h3>
+                            <div class="value-display"><span id="gpu-clock">1850</span> MHz</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="metric-info">
+                            <h3>VRAM Usage</h3>
+                            <div class="value-display"><span id="gpu-vram">6.5</span> GB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Usage History</h3>
+                    <div class="mock-chart gpu-chart">
+                        <!-- CSS visualization for mock chart -->
+                        <div class="bar" style="height: 50%"></div>
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 55%"></div>
+                        <div class="bar" style="height: 80%"></div>
+                        <div class="bar" style="height: 90%"></div>
+                        <div class="bar" style="height: 85%"></div>
+                        <div class="bar" style="height: 88%"></div>
+                        <div class="bar" style="height: 88%"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
